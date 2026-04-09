@@ -2,7 +2,7 @@ import os
 from typing import Any
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
 ATHLETE_ID = os.environ["INTERVALS_ATHLETE_ID"]
 API_KEY = os.environ["INTERVALS_API_KEY"]
@@ -120,7 +120,9 @@ def get_events(
 
 
 def main():
-    mcp.run(transport="stdio")
+    host = os.environ.get("MCP_HOST", "0.0.0.0")
+    port = int(os.environ.get("MCP_PORT", "8000"))
+    mcp.run(transport="http", host=host, port=port)
 
 
 if __name__ == "__main__":
