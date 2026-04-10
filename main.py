@@ -119,6 +119,20 @@ def get_events(
     return _get(f"/athlete/{ATHLETE_ID}/events", params)
 
 
+@mcp.prompt()
+def weekly_review() -> str:
+    """Weekly training recap covering activities, compliance, fitness trends, wellness, and the week ahead."""
+    return (
+        "Pull my intervals.icu data and give me a full weekly training recap:\n"
+        "1. Activity recap with key metrics (distance, NP, avg HR, decoupling, load) for each session\n"
+        "2. Planned vs actual compliance using get_events\n"
+        "3. CTL/ATL/TSB trend and what it means for the week ahead\n"
+        "4. HRV and sleep summary — any patterns worth noting\n"
+        "5. Upcoming week plan from get_events and any flags or sequencing concerns\n\n"
+        "Use today's date to determine the past 7 days automatically."
+    )
+
+
 def main():
     host = os.environ.get("MCP_HOST", "0.0.0.0")
     port = int(os.environ.get("MCP_PORT", "8000"))
