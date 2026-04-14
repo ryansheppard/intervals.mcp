@@ -27,3 +27,7 @@ dev = [
     "ruff>=0.15.9",
     "ty>=0.0.28",
 ]
+
+[tool.pyright]
+venvPath= "."
+venv= ".venv"
