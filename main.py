@@ -101,6 +101,16 @@ def get_wellness(
 
 
 @mcp.tool()
+def get_activity_notes(activity_id: str) -> list:
+    """Get athlete notes/messages for a single activity.
+
+    Args:
+        activity_id: The activity ID (visible in the intervals.icu URL).
+    """
+    return _get(f"/activity/{activity_id}/messages")
+
+
+@mcp.tool()
 def get_events(
     oldest: str | None = None,
     newest: str | None = None,
@@ -124,7 +134,7 @@ def weekly_review() -> str:
     """Weekly training recap covering activities, compliance, fitness trends, wellness, and the week ahead."""
     return (
         "Pull my intervals.icu data and give me a full weekly training recap:\n"
-        "1. Activity recap with key metrics (distance, NP, avg HR, decoupling, load) for each session\n"
+        "1. Activity recap with key metrics (distance, NP, avg HR, decoupling, load) for each session — also fetch notes via get_activity_notes for each activity and include any athlete comments\n"
         "2. Planned vs actual compliance using get_events\n"
         "3. CTL/ATL/TSB trend and what it means for the week ahead\n"
         "4. HRV and sleep summary — any patterns worth noting\n"
