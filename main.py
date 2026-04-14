@@ -134,7 +134,7 @@ def weekly_review() -> str:
     """Weekly training recap covering activities, compliance, fitness trends, wellness, and the week ahead."""
     return (
         "Pull my intervals.icu data and give me a full weekly training recap:\n"
-        "1. Activity recap with key metrics (distance, NP, avg HR, decoupling, load) for each session — also fetch notes via get_activity_notes for each activity and include any athlete comments\n"
+        "1. Activity recap with key metrics (distance, NP, avg HR, decoupling, load) for each session — also fetch notes via get_activity_notes for each activity and include any athlete comments. For outdoor activities (Run, TrailRun, Ride, GravelRide, Ski, etc.), also pull weather conditions (temperature, wind, humidity, description) from get_activity_detail and include them in the session summary.\n"
         "2. Planned vs actual compliance using get_events\n"
         "3. CTL/ATL/TSB trend and what it means for the week ahead\n"
         "4. HRV and sleep summary — any patterns worth noting\n"
