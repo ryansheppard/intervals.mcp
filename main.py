@@ -34,7 +34,7 @@ def get_activities(
     newest: str | None = None,
     sport_type: str | None = None,
 ) -> list:
-    """List activities with optional filters.
+    """List activities with optional filters. Each activity's gear field is enriched with full gear details.
 
     Args:
         oldest: Start date in YYYY-MM-DD format (inclusive).
@@ -49,6 +49,12 @@ def get_activities(
     activities = _get(f"/athlete/{ATHLETE_ID}/activities", params)
     if sport_type:
         activities = [a for a in activities if a.get("type") == sport_type]
+
+    gear_by_id = {g["id"]: g for g in _get(f"/athlete/{ATHLETE_ID}/gear")}
+    for activity in activities:
+        if gear_id := (activity.get("gear") or {}).get("id"):
+            activity["gear"] = gear_by_id.get(gear_id)
+
     return activities
 
 
